@@ -10,5 +10,6 @@ Items treated as working assumptions until verified. Remove an item, or mark it 
 | A-004 | No GPU hardware exists on campus | Baseline for the infrastructure gap | IT inventory | Open |
 | A-005 | Westcliff University's own AI and academic-integrity policies may constrain or guide King's policy | Avoid conflicting with the affiliate university | Obtain Westcliff's current AI guidance | Open |
 | A-006 | Moodle is self-hosted by King's | Determines whether plugins and AI integrations can be installed | Asked the user | **Resolved: false.** Moodle is run by Westcliff (discovery Round 05) |
-| A-007 | King's Google Workspace edition includes Gemini and NotebookLM for staff and students | Free or low-cost AI access for the whole institution | Check the Workspace admin console | Open |
+| A-007 | King's Google Workspace is an Education edition, so Gemini for Education and NotebookLM are free for staff and students | Free or low-cost AI access for the whole institution | Check the Workspace admin console | Open |
 | A-008 | King's website and any on-campus servers are managed by King's | Determines where King's can host its own AI applications | Asked the user | **Resolved: true** (discovery Round 05) |
+| A-009 | King's is eligible for programs that exclude for-profit institutions | Several academic programs exclude for-profit institutions | Confirm King's legal status with administration | Open |

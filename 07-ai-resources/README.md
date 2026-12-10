@@ -16,6 +16,8 @@
 
 | File | Purpose |
 |---|---|
+| [application-pipeline.md](application-pipeline.md) | Prioritized applications, prerequisites, status |
+| [academic-programs.md](academic-programs.md) | Research note: free and academic programs by provider, Nepal eligibility |
 | [llm-api-options.md](llm-api-options.md) | Research note: LLM API prices, gateways, Nepal availability, education programs, shared credit pool design |
 
-**Status:** LLM API research complete (2026-12-10). Free academic programs beyond APIs and cloud GPUs still to be researched.
+**Status:** Research complete (2026-12-10). Application pipeline started; prerequisites pending.

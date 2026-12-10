@@ -11,5 +11,6 @@ One row per source. Modules cite sources as `[VERIFIED: R-xxx]`. Status values: 
 | R-005 | Research note: on-premise GPU hardware options (inline sources, checked 2026-12). `06-infrastructure/onprem-gpu-options.md` | Price research | 06 | reviewed |
 | R-006 | Research note: cloud GPU, free tiers and academic credits (inline sources, checked 2026-12). `06-infrastructure/cloud-gpu-options.md` | Price research | 06, 07 | reviewed |
 | R-007 | Research note: LLM API prices, gateways and education programs (inline sources, checked 2026-12). `07-ai-resources/llm-api-options.md` | Price research | 07 | reviewed |
+| R-008 | Research note: free and academic AI programs (inline sources, checked 2026-12). `07-ai-resources/academic-programs.md` | Program research | 03, 07 | reviewed |
 
 Candidate benchmark institutions (to be screened for relevance to a Nepal-based college): MIT, Stanford, University of Oxford, University of Cambridge, Arizona State University, plus regional peers yet to be identified.
