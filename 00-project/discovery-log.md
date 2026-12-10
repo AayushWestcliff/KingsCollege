@@ -67,14 +67,37 @@ Findings from Phase 1 discovery. Rounds 01–04 were conducted in a ChatGPT sess
 - **King's manages its own website and servers.** [ESTIMATE: user]
   - *Implication:* King's can host its own AI applications (chatbots, internal tools, GPU services) on its own infrastructure, independent of Westcliff's Moodle.
 
-## Round 06 — Research activity and computing workloads (open)
+## Round 06 — Research activity and computing workloads (complete)
 
-Questions to answer:
+### Findings
 
-1. Which courses currently involve machine learning, deep learning or LLM work, and what do students run them on?
-2. What final-year projects and MSAI theses exist, and what computing do they need?
-3. Is there current faculty research or publication activity that needs computing?
-4. How many students per term would realistically need GPU access?
+- ML coursework runs mainly on **Google Colab and Kaggle** (free cloud notebooks); some students use **their own laptops**. [ESTIMATE: user]
+  - *Implications:*
+    - Current coursework is already served at near-zero cost. A GPU lab is not needed for introductory ML; its case rests on heavier workloads such as deep learning, fine-tuning, MSAI theses and research.
+    - Free-tier limits (session timeouts, GPU quotas, availability) are the likely pain point to quantify in `06-infrastructure` and `07-ai-resources`.
+    - Reliance on own laptops creates unequal access between students with and without capable hardware.
+
+- Final-year projects and theses are **mostly web apps that call AI APIs**, with **some deep learning projects**. [ESTIMATE: user]
+- The intent is to move toward **LLM-based projects and heavier compute**, so students are not limited by current resources. [ESTIMATE: user]
+  - *Implications:*
+    - Demand comes in three workload tiers, each with a different cheapest solution:
+      - API-based apps: API credits and keys, with no GPU needed.
+      - Deep learning: GPU hours, either from free tiers or rented cloud.
+      - LLM fine-tuning and local inference: dedicated GPU memory (VRAM). This is the strongest case for on-premise or reserved GPUs.
+    - A shared, managed pool of API credits may matter more to most students than GPUs. Currently each student likely pays for, or improvises, their own API access. This needs confirming.
+    - The infrastructure plan should be sized to the planned LLM and heavier workloads, not only today's.
+
+- Annual project volume: **about 100 API-based projects** and **about 30 deep learning projects**. The number of planned LLM-based projects is not yet estimated. [ESTIMATE: user]
+- **Students pay for API access themselves**; the college does not provide keys or credits. [ESTIMATE: user]
+  - *Implications:*
+    - This is an equity and quality issue. Students who cannot pay may limit their project scope, or share keys insecurely.
+    - It is also a quick, low-cost win: a college-managed API credit pool for about 100 projects, using low-cost models and per-project spending caps, could be the Center's first visible service. Cost per project still needs to be calculated in `07-ai-resources`.
+    - About 30 deep learning projects a year gives a first sizing input for GPU hours in `06-infrastructure`.
+
+- **No specific faculty research workloads exist yet.** Research capacity is a goal: as a college teaching Master's and undergraduate students and moving toward an AI initiative, King's needs resources to build strong AI foundations and research. [ESTIMATE: user]
+- The number of LLM-based projects is **not yet known**. [ESTIMATE: user]
+- Direction: **plan a minimal baseline first, then scale up** with demand (recorded as D-006).
+  - *Implication:* `06-infrastructure` should define a minimal starting tier sized for the known volume (about 100 API projects and about 30 deep learning projects), with LLM work and research as defined scale-up triggers rather than up-front purchases.
 
 ## Round 07 — Financial feasibility (open)
 
