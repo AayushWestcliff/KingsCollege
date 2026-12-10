@@ -12,4 +12,10 @@
 - What is the cheapest reliable path for a student cohort to build LLM applications?
 - Which free tiers suffice for minimum-level work, and when do paid tiers become necessary?
 
-**Status:** Not started.
+**Files**
+
+| File | Purpose |
+|---|---|
+| [llm-api-options.md](llm-api-options.md) | Research note: LLM API prices, gateways, Nepal availability, education programs, shared credit pool design |
+
+**Status:** LLM API research complete (2026-12-10). Free academic programs beyond APIs and cloud GPUs still to be researched.

@@ -13,7 +13,7 @@ To establish an AI-ready academic institution where students develop genuine AI 
 - **Mandate:** Hybrid: academic, research and institutional transformation (DECISIONS D-001).
 - **Primary audience for the proposal:** College leadership (D-002).
 - **Investment approach:** Phased; start small and scale on demonstrated demand (D-003). Start at Tier 2: free resources, a shared API credit pool, interns, paid cloud GPU time and one GPU workstation. Actively pursue free academic programs and partnerships (D-007).
-- **Computing:** Minimal baseline sized to known demand, with defined scale-up triggers (D-006).
+- **Computing:** Minimal baseline sized to known demand, with defined scale-up triggers (D-006). Hybrid model: free tiers, a shared API credit pool, prepaid cloud GPU, and one entry workstation (Build A); upgrade to Build B on triggers (D-009).
 - **Scope:** Student readiness, faculty readiness, assessment transformation, governance, research and innovation, infrastructure and resources, institutional automation (D-004).
 - **Coverage:** A shared institutional resource for both divisions (Technology and Business), not an IT-only lab.
 

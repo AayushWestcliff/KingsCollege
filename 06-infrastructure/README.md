@@ -12,4 +12,12 @@
 - What does the minimum useful GPU lab cost in Nepal (import, duty, local vendors)?
 - How do on-premise and cloud compare over three years?
 
-**Status:** Not started.
+**Files**
+
+| File | Purpose |
+|---|---|
+| [compute-recommendation.md](compute-recommendation.md) | Requirements, options, costs and recommendation (summary) |
+| [onprem-gpu-options.md](onprem-gpu-options.md) | Research note: GPU hardware, builds, Nepal import and power |
+| [cloud-gpu-options.md](cloud-gpu-options.md) | Research note: free tiers, cloud rental, academic credits, buy-versus-rent |
+
+**Status:** First research complete (2026-12-10). Hybrid compute model approved (D-009). Pre-purchase checks pending.
