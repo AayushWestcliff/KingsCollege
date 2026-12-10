@@ -99,10 +99,16 @@ Findings from Phase 1 discovery. Rounds 01–04 were conducted in a ChatGPT sess
 - Direction: **plan a minimal baseline first, then scale up** with demand (recorded as D-006).
   - *Implication:* `06-infrastructure` should define a minimal starting tier sized for the known volume (about 100 API projects and about 30 deep learning projects), with LLM work and research as defined scale-up triggers rather than up-front purchases.
 
-## Round 07 — Financial feasibility (open)
+## Round 07 — Financial feasibility (complete)
 
-Questions to answer:
+### Findings
 
-1. Is there any indicative budget range, or should the plan propose tiers?
-2. Is there funding for interns and hires?
+- No fixed budget exists. The preferred starting level is **Tier 2 (modest investment)**: everything in Tier 1 (free programs, a shared API credit pool, in-house training) plus interns, paid cloud GPU time and one GPU workstation. Expansion follows demonstrated use cases (recorded as D-007). [ESTIMATE: user]
+- The Center will **actively apply for free academic programs and pursue partnerships and outreach** to stretch the budget. [ESTIMATE: user]
+  - *Implications:*
+    - `10-roadmap` prices Tier 2 in detail in NPR, and defines Tier 3 as a costed expansion with explicit triggers (for example, sustained GPU queue time, LLM project count, research grants).
+    - `07-ai-resources` and `08-partnerships` become a running pipeline of applications (programs applied to, status, credits received), not a one-time list.
+    - Including interns in Tier 2 means intern stipends are a recurring cost line.
+
+- King's **has existing industry contacts, vendors, sponsors and alumni** who could support the Center. They are not named here. The initiative lead will reach out based on candidate categories proposed in `08-partnerships`. [ESTIMATE: user]
 3. Are there existing vendors, sponsors or alumni who could support the Center?
