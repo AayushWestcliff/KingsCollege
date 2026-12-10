@@ -1,6 +1,6 @@
 # 08 — Partnerships
 
-**Template task:** 4 (resource sharing and partnerships).
+**Delivers:** plan component 4 (partnerships and resource sharing).
 
 **Scope:** Madan Bhandari University (sharing computing, labs and faculty expertise; King's contribution in return); IIT Madras (student exposure: knowledge sharing, skill building, lab setup ideas to bring back); Westcliff University; industry and other academic partners.
 

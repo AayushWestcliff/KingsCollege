@@ -1,6 +1,6 @@
 # 05 — Governance and Policy
 
-**Template task:** 5 (policy part: where to use AI and where not to).
+**Delivers:** plan component 6 (institutional AI-use policy).
 
 **Scope:** The institutional AI-use policy by activity (classroom learning, assignments, group and case work, examinations, research); disclosure rules; privacy and data protection; copyright and intellectual property; staff use of AI; alignment with Westcliff University policy; the governance structure (who owns and updates the policy).
 

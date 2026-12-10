@@ -9,8 +9,8 @@ This repository holds the planning, research and documentation for a proposed AI
 - `00-project/` holds the discovery log and the assumptions register.
 - `01-evidence/research-register.md` lists every source, each with an ID (R-001, R-002, ...).
 - Modules `02` to `10` each own one topic. Each module's `README.md` states its scope, key questions and status.
-- `11-deliverables/` holds proposals, presentations and filled templates. Deliverables summarize the modules. They never introduce new facts, numbers or policies.
-- `references/` holds files received from others, kept unchanged.
+- `11-deliverables/` holds proposals, presentations and the consolidated plan. Deliverables summarize the modules. They never introduce new facts, numbers or policies.
+- `references/` holds baseline input documents, kept unchanged. Use them as background; do not cite or name them in project documents.
 
 ## Working rules
 
@@ -19,7 +19,7 @@ This repository holds the planning, research and documentation for a proposed AI
 3. **One home per fact.** Each fact, number or policy lives in exactly one module file. Other files link to it rather than restating it.
 4. **Tag every claim:**
    - `[VERIFIED: R-xxx]`: supported by a source in the research register
-   - `[ESTIMATE: user]`: an approximate figure from the user or a colleague
+   - `[ESTIMATE: user]`: an approximate figure from the user
    - `[ASSUMPTION]`: not yet confirmed; must also appear in `00-project/assumptions-register.md`
 5. **Date anything volatile.** Prices, free tiers, credits, eligibility rules and hardware costs carry a "checked YYYY-MM" date and a source. Never state a price from memory; look it up.
 6. **Context is Nepal.** Check geographic availability, payment methods (international cards), currency (NPR) and local power and connectivity before recommending any resource.

@@ -1,6 +1,6 @@
 # 07 — AI Resources
 
-**Template task:** 3 (low-cost token and VM resources, educational packages).
+**Delivers:** plan component 3 (low-cost and academic AI resources).
 
 **Scope:** Free and academic programs (Google, Microsoft Azure for Education, AWS Academy and Educate, NVIDIA DLI, GitHub Education, Hugging Face, Kaggle, Colab); low-cost token APIs and aggregators, including low-cost Chinese model providers; cloud VM and GPU rental; open-weight models for local use.
 

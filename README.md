@@ -23,18 +23,21 @@ Planning workspace for a proposed AI Center at King's College, Nepal. The Center
 | AI agents and workflow automation | [09-automation/](09-automation/) |
 | Phases, budget, KPIs | [10-roadmap/](10-roadmap/) |
 | Proposals and presentations | [11-deliverables/](11-deliverables/) |
-| Files received from colleagues | [references/](references/) |
+| Baseline input documents | [references/](references/) |
 
-## Mapping to the colleague's plan template
+## Plan components
 
-`references/Kings_College_AI_Plan_Format.html` sets out seven tasks. Each one has a home here:
+The final plan consists of these components. Each has one home module and a defined output.
 
-| Template task | Module |
-|---|---|
-| 1. Resource mapping (Bachelor vs MSAI) | 06-infrastructure |
-| 2. Minimum GPU physical lab | 06-infrastructure |
-| 3. Low-cost token and VM resources, educational packages | 07-ai-resources |
-| 4. Resource sharing and partnerships | 08-partnerships |
-| 5. Student readiness: ethical and responsible use | 02-student-readiness, 05-governance |
-| 6. Faculty AI literacy | 03-faculty-readiness |
-| 7. AI agents and workflow automation | 09-automation |
+| # | Component | Output | Module |
+|---|---|---|---|
+| 1 | Computing needs mapping | Needs, computing, software, staff, current availability and gap, by level (Bachelor, Master's) and division (Technology, Business) | 06-infrastructure |
+| 2 | Minimum GPU lab | Specification, quantity, unit and total cost (GPU, CPU, RAM, storage, network, power and cooling), benefits, minimum work supported, on-premise vs cloud comparison | 06-infrastructure |
+| 3 | Low-cost and academic AI resources | Provider comparison (specification, token or hour limits, cost, minimum and mid-level work supported) and education programs (benefit, eligibility, availability from Nepal, cost, how to apply) | 07-ai-resources |
+| 4 | Partnerships and resource sharing | Per partner: resources offered, how King's uses them, King's contribution, responsible role, expected outcome | 08-partnerships |
+| 5 | Student AI literacy | Learning pathways, competencies, measurement approach | 02-student-readiness |
+| 6 | Institutional AI-use policy | Use / use with conditions / do not use, by activity (classroom learning, assignments, group and case work, examinations, research); disclosure rules; international practices and lessons for King's | 05-governance |
+| 7 | Assessment redesign | AI-resilient assessment categories, viva and defense, process evidence, rubrics | 04-assessment |
+| 8 | Faculty AI readiness | For each teaching step (design, content, group and case work, delivery, evaluation, analytics and reporting): tools, effective use, expected output; competency levels; training program | 03-faculty-readiness |
+| 9 | AI agents and workflow automation | Per department: routine tasks, agent workflow, tools, human approval point, institutional benefit | 09-automation |
+| 10 | Implementation roadmap | Phases, budget, staffing, KPIs, risks | 10-roadmap |

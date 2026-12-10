@@ -1,6 +1,6 @@
 # 06 — Infrastructure
 
-**Template tasks:** 1 (resource mapping, Bachelor versus MSAI level) and 2 (minimum GPU physical lab: specification, cost, benefits, minimum work supported).
+**Delivers:** plan components 1 (computing needs mapping) and 2 (minimum GPU lab).
 
 **Scope:** Computing needs by user group and workload (coursework, simple LLM application development, fine-tuning, deep learning, research); on-premise GPU versus cloud economics; storage, network, power and cooling (including load-shedding and backup); scheduling and quotas for shared GPUs; software stack.
 

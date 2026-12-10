@@ -7,7 +7,7 @@ Findings from Phase 1 discovery. Rounds 01–04 were conducted in a ChatGPT sess
 - The initiative is **faculty-proposed**; it has not yet been formally approved by leadership. [ESTIMATE: user]
 - The sponsor or lead is **not yet decided**. [ESTIMATE: user]
 - The main reason leadership would support it: **comprehensive institutional AI transformation**. [ESTIMATE: user]
-- A colleague at King's is working alongside the user and drafted a task-based plan template (`references/Kings_College_AI_Plan_Format.html`), which emphasizes computing resources, partnerships (Madan Bhandari University, IIT Madras), student AI policy, faculty AI literacy and departmental automation.
+- Candidate partners already in view: Madan Bhandari University (resource sharing) and IIT Madras (student exposure). [ESTIMATE: user]
 
 ## Round 02 — Academic profile
 

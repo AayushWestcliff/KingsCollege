@@ -1,6 +1,6 @@
 # 09 — AI Agents and Workflow Automation
 
-**Template task:** 7 (AI agents and workflow automation).
+**Delivers:** plan component 9 (AI agents and workflow automation).
 
 **Scope:** For each department (HR, Admission, Academic, Innovation Kitchen, Research, others): routine tasks, a candidate agent workflow, tools, the human approval point, and the expected benefit. Also data access, privacy, and build-versus-buy decisions.
 

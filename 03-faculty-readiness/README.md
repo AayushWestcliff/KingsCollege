@@ -1,6 +1,6 @@
 # 03 — Faculty Readiness
 
-**Template task:** 6 (faculty AI literacy).
+**Delivers:** plan component 8 (faculty AI readiness).
 
 **Scope:** AI across the teaching cycle: (1) designing sessions, lessons and assignments; (2) developing content; (3) developing group work, case work and assignments; (4) delivery; (5) evaluation; (6) analytics and reporting to senior authorities. Also competency levels (AI-aware, AI-proficient, AI-integrative), the Faculty AI Champions model, and the faculty development program design.
 

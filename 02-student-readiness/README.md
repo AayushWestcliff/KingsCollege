@@ -1,6 +1,6 @@
 # 02 — Student Readiness
 
-**Template task:** 5 (student readiness, ethical and responsible use of AI).
+**Delivers:** plan component 5 (student AI literacy).
 
 **Scope:** AI literacy for all students; ethical and responsible use; critical evaluation of AI output; differentiated pathways (A: everyone, B: Business, C: Technology); undergraduate versus postgraduate expectations; the Student AI Ambassador model.
 

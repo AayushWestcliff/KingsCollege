@@ -1,5 +1,7 @@
 # 04 — Assessment and Academic Integrity
 
+**Delivers:** plan component 7 (assessment redesign).
+
 **Scope:** Assessment design that still works when AI is available: AI-permitted versus AI-restricted assessment categories; process-based assessment (drafts, reasoning logs); viva and practical defense; in-class problem solving; rubrics that reward understanding, verification and judgment; AI-use disclosure format.
 
 **Principle:** Redesign assessments rather than rely on AI-detection software.
