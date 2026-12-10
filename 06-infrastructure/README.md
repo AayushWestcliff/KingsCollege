@@ -16,6 +16,7 @@
 
 | File | Purpose |
 |---|---|
+| [needs-mapping.md](needs-mapping.md) | Needs, current state and gaps by level and division |
 | [compute-recommendation.md](compute-recommendation.md) | Requirements, options, costs and recommendation (summary) |
 | [onprem-gpu-options.md](onprem-gpu-options.md) | Research note: GPU hardware, builds, Nepal import and power |
 | [cloud-gpu-options.md](cloud-gpu-options.md) | Research note: free tiers, cloud rental, academic credits, buy-versus-rent |
