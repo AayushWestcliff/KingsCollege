@@ -35,7 +35,7 @@ To establish an AI-ready academic institution where students develop genuine AI 
 | Phase | Focus | Status |
 |---|---|---|
 | 1 | Discovery and strategic definition | Complete (approved 2026-12-10) |
-| 2 | Literature review and benchmarking | Next |
+| 2 | Literature review and benchmarking | In progress |
 | 3 | Institutional readiness assessment | Not started |
 | 4 | Center architecture and strategy | Not started |
 | 5 | Financial and implementation planning | Not started |

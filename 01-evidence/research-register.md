@@ -13,11 +13,11 @@ One row per source. Modules cite sources as `[VERIFIED: R-xxx]`. Status values: 
 | R-007 | Research note: LLM API prices, gateways and education programs (inline sources, checked 2026-12). `07-ai-resources/llm-api-options.md` | Price research | 07 | reviewed |
 | R-008 | Research note: free and academic AI programs (inline sources, checked 2026-12). `07-ai-resources/academic-programs.md` | Program research | 03, 07 | reviewed |
 | R-009 | Research note: partnership candidates in Nepal and abroad (inline sources, checked 2026-12). `08-partnerships/partner-candidates.md` | Partner research | 06, 08 | reviewed |
-
-Candidate benchmark institutions (to be screened for relevance to a Nepal-based college): MIT, Stanford, University of Oxford, University of Cambridge, Arizona State University, plus regional peers yet to be identified.
 | R-010 | Bastani, H. et al. (2025). Generative AI without guardrails can harm learning: evidence from high school mathematics. *PNAS*. https://doi.org/10.1073/pnas.2422633122 | RCT | 02, 04 | reviewed (full text) |
 | R-011 | Kestin, G. et al. (2025). AI tutoring outperforms in-class active learning: an RCT. *Scientific Reports*. https://doi.org/10.1038/s41598-025-97652-6 | RCT | 02, 03 | reviewed (full text) |
 | R-012 | Liang, W. et al. (2023). GPT detectors are biased against non-native English writers. *Patterns*. https://doi.org/10.1016/j.patter.2023.100779 | Study | 04, 05 | reviewed (full text) |
 | R-013 | Liu, D. & Bridgeman, A. University of Sydney two-lane assessment approach. https://educational-innovation.sydney.edu.au/teaching@sydney/what-to-do-about-assessments-if-we-cant-out-design-or-out-run-ai/ | Institutional practice | 04, 05 | reviewed (full text) |
 | R-014 | Higher Education Commission Pakistan (2026). Framework on Generative AI. https://www.hec.gov.pk/english/policies/Documents/Framework-Gene-AI.pdf | Regional policy | 05 | reviewed (full text) |
 | R-015 | Corbin, T., Dawson, P. & Liu, D. (2025). Talk is cheap: why structural assessment changes are needed for a time of GenAI. *Assessment & Evaluation in Higher Education*. https://doi.org/10.1080/02602938.2025.2503964 | Article | 04 | reviewed |
+
+Candidate benchmark institutions (to be screened for relevance to a Nepal-based college): MIT, Stanford, University of Oxford, University of Cambridge, Arizona State University, plus regional peers yet to be identified.

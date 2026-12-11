@@ -4,4 +4,10 @@ Outputs for stakeholders: the leadership proposal, presentations, the consolidat
 
 **Rule:** Deliverables summarize module content. Any fact or number must trace back to a module file. If something changes, update the module first and then regenerate the deliverable.
 
-**Status:** Not started. Produced in Phase 6.
+**Files**
+
+| File | Purpose |
+|---|---|
+| [dashboard.html](dashboard.html) | Generated, read-only planning dashboard with charts. Never edit by hand; run `python3 tools/build_dashboard.py` |
+
+**Status:** Dashboard in place (2026-12-11). Proposal and presentations produced in Phase 6.

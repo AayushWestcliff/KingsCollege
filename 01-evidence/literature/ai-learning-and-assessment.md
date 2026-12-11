@@ -14,6 +14,26 @@ Several publisher and agency sites (ACM, Elsevier, Nature, Taylor & Francis, Jis
 
 ---
 
+## Key figures
+
+Quantitative results cited in the sections below, collected for the dashboard.
+
+<!-- dashboard:lit-figures -->
+| Study | Measure | Group | Value | Unit |
+|---|---|---|---|---|
+| Bastani 2025 | Practice grades vs control | Unrestricted GPT ("GPT Base") | 48 | % change |
+| Bastani 2025 | Practice grades vs control | Hint-giving tutor ("GPT Tutor") | 127 | % change |
+| Bastani 2025 | Later exam without AI vs control | Unrestricted GPT ("GPT Base") | -17 | % change |
+| Bastani 2025 | Later exam without AI vs control | Hint-giving tutor ("GPT Tutor") | 0 | % change |
+| Liang 2023 | Detector false-positive rate | Non-native (TOEFL) essays | 61.3 | % |
+| Liang 2023 | Detector false-positive rate | After vocabulary enrichment | 11.6 | % |
+| Perkins 2024 | Detector accuracy | Unmodified AI text | 39.5 | % |
+| Perkins 2024 | Detector accuracy | After adversarial edits | 17.4 | % |
+
+"Hint-giving tutor, later exam" is reported as about the same as control; 0 is used as the plotted value.
+
+---
+
 ## 1. AI dependence vs AI-assisted learning (RQ1)
 
 ### Key findings

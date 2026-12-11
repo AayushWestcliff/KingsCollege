@@ -251,6 +251,7 @@ The most useful items:
 - Blended price per MTok = 0.8 × input price + 0.2 × output price.
 - No caching or batch discounts are applied, so these are upper-bound estimates.
 
+<!-- dashboard:api-cost -->
 | Tier | Model (price in / out) | Blended $/MTok | 5M | 12M | 20M | 100 projects @ 5M / 12M / 20M |
 |---|---|---|---|---|---|---|
 | Cheap | Claude Haiku 5.5 or GPT-6 Luna ($0.10 / $0.50) | 0.8×0.10 + 0.2×0.50 = **$0.18** | $0.90 | $2.16 | $3.60 | $90 / $216 / $360 |

@@ -96,3 +96,69 @@ Running cost for Build B is about $800–1,300 per year, of which electricity is
 - Confirm with the bank how the IT prepaid card works for the college: limit, per-institution eligibility, and acceptance by RunPod and OpenRouter. Test with a $10 deposit.
 - Confirm the college's electricity (NEA) tariff category and the server room's power and cooling.
 - Re-check all prices; they are moving weekly.
+
+## Appendix — Figures for the dashboard
+
+Numeric extracts of the figures above and in the linked research notes, kept here so the dashboard (`tools/build_dashboard.py`) can chart them. If a figure changes, update the section above and this appendix together.
+
+<!-- dashboard:builds -->
+| Build | US low (USD) | US high (USD) | Landed low (USD) | Landed high (USD) |
+|---|---|---|---|---|
+| A — Entry (RTX 5070 Ti 16 GB) | 5000 | 5500 | 6000 | 6500 |
+| B — Full (RTX PRO 6000 96 GB) | 20000 | 25000 | 23800 | 29750 |
+| C — Server (4 × RTX PRO 6000) | 100000 | 130000 | 119000 | 154700 |
+
+Build B and C landed ranges apply the 1.19 planning multiplier to the US range (UNVERIFIED duty rate).
+
+<!-- dashboard:recurring -->
+| Item | Low (USD) | High (USD) |
+|---|---|---|
+| Cloud GPU, deep learning projects | 200 | 530 |
+| Cloud GPU, MSAI fine-tuning | 600 | 600 |
+| Shared API credit pool | 1050 | 1200 |
+
+<!-- dashboard:gpu-prices -->
+| Provider | GPU class | USD per hour |
+|---|---|---|
+| Vast.ai (median) | L4 | 0.33 |
+| RunPod Community | L4 | 0.44 |
+| Jarvislabs | L4 | 0.44 |
+| Modal | L4 | 0.74 |
+| GCP | L4 | 0.71 |
+| AWS | L4 | 0.81 |
+| Vast.ai (median) | A100 80 GB | 0.84 |
+| RunPod Community | A100 80 GB | 1.19 |
+| Jarvislabs | A100 80 GB | 1.49 |
+| Modal | A100 80 GB | 2.69 |
+| Lambda | A100 80 GB | 3.19 |
+| Azure | A100 80 GB | 3.67 |
+
+<!-- dashboard:breakeven -->
+| Scenario | GPU-hours per year to break even |
+|---|---|
+| $3,000 used RTX 3090 build vs RunPod L4 | 3250 |
+| $3,000 build vs A6000-class rental | 4480 |
+| $5,000 build vs RunPod L4 | 5420 |
+| $10,000 RTX 5090 build vs RunPod A100 | 3770 |
+| $10,000 RTX 5090 build vs Vast A100 median | 6280 |
+| Projected demand (estimate) | 1400 |
+
+<!-- dashboard:vram -->
+| Workload | Minimum GB | Comfortable GB |
+|---|---|---|
+| Course CNNs and transformers | 8 | 16 |
+| QLoRA fine-tuning 7B | 6 | 24 |
+| QLoRA fine-tuning 14B | 9 | 24 |
+| LoRA 16-bit 14B | 33 | 48 |
+| Inference 7B–14B | 8 | 24 |
+| Inference 32B (4-bit) | 24 | 32 |
+| Inference 70B (4-bit) | 48 | 64 |
+| RAG stack | 16 | 32 |
+
+<!-- dashboard:gpu-capacity -->
+| GPU | VRAM GB |
+|---|---|
+| RTX 5070 Ti (Build A) | 16 |
+| RTX 5090 | 32 |
+| RTX PRO 6000 (Build B) | 96 |
+

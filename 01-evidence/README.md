@@ -14,3 +14,5 @@ The research foundation: literature, international frameworks and university ben
 - What does research say about AI dependence versus AI-assisted learning?
 - Which assessment designs hold up when AI is available?
 - What have comparable institutions done, especially in South Asia and in resource-constrained settings, and what does it cost?
+
+**Status:** In progress. Literature synthesis on AI, learning and assessment complete (2026-12-11); faculty frameworks and policy benchmarks pending.

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King's College AI Center — Planning Dashboard</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f6f7f9;
+  --surface-1: #ffffff;
+  --surface-2: #f1f3f6;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11,11,11,0.10);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --neutral: #efefef;
+  --neg: #ec4647;
+  --good: #0aac23;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+  --accent: #1757ac;
+  --range-fill: #9dc8f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface-1: #191919;
+    --surface-2: #222222;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255,255,255,0.10);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --neutral: #383838;
+    --neg: #eb6263;
+    --accent: #84b9f3;
+    --range-fill: #1b64be;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface-1: #191919;
+  --surface-2: #222222;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --grid: #303030;
+  --axis: #474747;
+  --border: rgba(255,255,255,0.10);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --neutral: #383838;
+  --neg: #eb6263;
+  --accent: #84b9f3;
+  --range-fill: #1b64be;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body.viz-root {
+  background: var(--page);
+  color: var(--text-primary);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header.top {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+}
+.top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px 0; }
+.title-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: 19px; margin: 0; font-weight: 650; }
+.meta { color: var(--text-secondary); font-size: 12.5px; }
+.theme-toggle {
+  margin-left: auto; font: inherit; font-size: 12.5px; color: var(--text-primary);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; cursor: pointer;
+}
+nav.tabs { display: flex; gap: 2px; overflow-x: auto; margin-top: 10px; }
+nav.tabs button {
+  font: inherit; font-size: 13.5px; background: none; border: 0; color: var(--text-secondary);
+  padding: 8px 12px; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;
+}
+nav.tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--accent); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px; }
+section.tab { display: none; }
+section.tab.active { display: block; }
+h2 { font-size: 16px; margin: 0 0 4px; font-weight: 650; }
+.lede { color: var(--text-secondary); margin: 0 0 16px; max-width: 760px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); margin-bottom: 16px; }
+.card {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+  min-width: 0;
+}
+.card.wide { grid-column: 1 / -1; }
+.card h3 { font-size: 14px; margin: 0 0 2px; font-weight: 600; }
+.card .sub { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 10px; }
+.card .caveat { color: var(--text-secondary); font-size: 12px; margin: 8px 0 0; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 16px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .v { font-size: 26px; font-weight: 650; line-height: 1.2; }
+.tile .k { color: var(--text-secondary); font-size: 12.5px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data th, table.data td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+table.data th { color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+details.tv { margin-top: 8px; }
+details.tv summary { color: var(--text-secondary); font-size: 12.5px; cursor: pointer; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.phases { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.phase { padding: 8px; border-radius: 6px; background: var(--surface-2); font-size: 12px; min-height: 64px; }
+.phase b { display: block; font-size: 12.5px; }
+.phase.done { background: var(--series-1); color: #fff; }
+.phase.next { outline: 2px solid var(--series-1); outline-offset: -2px; }
+.filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; font-size: 13px; }
+.filters select, .filters input {
+  font: inherit; font-size: 13px; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px;
+}
+svg text { fill: var(--text-primary); font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+svg text.muted { fill: var(--text-secondary); }
+#tip {
+  position: fixed; pointer-events: none; z-index: 20; display: none; max-width: 280px;
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15); border-radius: 8px; padding: 8px 10px; font-size: 12.5px;
+}
+#tip b { display: block; margin-bottom: 2px; }
+.footnote { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
+@media (max-width: 720px) { .phases { grid-template-columns: repeat(3, 1fr); } }
+@media print { header.top { position: static; } section.tab { display: block; page-break-before: always; } nav.tabs, .theme-toggle { display: none; } }
+</style>
+</head>
+<body class="viz-root">
+<header class="top">
+  <div class="top-inner">
+    <div class="title-row">
+      <h1>King's College AI Center — Planning Dashboard</h1>
+      <span class="meta" id="meta"></span>
+      <button class="theme-toggle" id="themeBtn" type="button">Theme: auto</button>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </div>
+</header>
+<main id="main"></main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const D = /*__DATA__*/null;
+
+/* ---------- helpers ---------- */
+const NPR = 148.4;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtUSD = v => "$" + (v >= 1000 ? Math.round(v).toLocaleString("en-US") : (v < 10 ? v.toFixed(2) : Math.round(v).toLocaleString("en-US")));
+const fmtNPR = v => { const l = v * NPR / 100000; return "NPR " + (l >= 100 ? (l / 100).toFixed(1) + " crore" : l.toFixed(l < 10 ? 1 : 0) + " lakh"); };
+const css = name => getComputedStyle(document.body).getPropertyValue(name).trim();
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const tip = $("#tip");
+function bindTip(node, html) {
+  node.addEventListener("mousemove", ev => {
+    tip.innerHTML = html; tip.style.display = "block";
+    const x = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+    const y = Math.min(ev.clientY + 14, window.innerHeight - tip.offsetHeight - 8);
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  });
+  node.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+}
+const _m = document.createElement("canvas").getContext("2d");
+function measure(labels) { _m.font = '12px system-ui, -apple-system, "Segoe UI", sans-serif'; return Math.max(...labels.map(l => _m.measureText(l).width)); }
+function fit(s, w) { _m.font = '12px system-ui, -apple-system, "Segoe UI", sans-serif'; if (_m.measureText(s).width <= w) return s; while (s.length > 4 && _m.measureText(s + "…").width > w) s = s.slice(0, -1); return s + "…"; }
+function niceMax(v) {
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p;
+  return 10 * p;
+}
+function tableHTML(cols, rows) {
+  return `<div class="scroll"><table class="data"><thead><tr>${cols.map(c => `<th class="${c.num ? "num" : ""}">${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r => `<tr>${cols.map(c => `<td class="${c.num ? "num" : ""}">${c.html ? c.f(r) : esc(c.f(r))}</td>`).join("")}</tr>`).join("")
+  }</tbody></table></div>`;
+}
+function tableView(cols, rows) {
+  return `<details class="tv"><summary>Show as table</summary>${tableHTML(cols, rows)}</details>`;
+}
+
+/* Horizontal bar chart. items: {label, value, low?, high?, color?, tip?}. Ranges draw low→high. */
+function hbar(host, items, o = {}) {
+  const W = host.clientWidth || 560, rowH = o.rowH ?? 26, barH = o.barH ?? 14;
+  const labelW = Math.min(measure(items.map(d => d.label)) + 14, W * 0.55);
+  const padR = 64, top = o.ref ? 22 : 6, axisH = 22;
+  const H = top + items.length * rowH + axisH;
+  const max = o.max ?? niceMax(Math.max(...items.map(d => d.high ?? d.value), ...(o.ref ? [o.ref.value] : [])) * 1.02);
+  const x = v => labelW + (v / max) * (W - labelW - padR);
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "bar chart" });
+  const nT = (W - labelW - padR) < 220 ? 2 : 4;
+  for (let i = 0; i <= nT; i++) {
+    const v = (max / nT) * i, gx = x(v);
+    el("line", { x1: gx, x2: gx, y1: top, y2: H - axisH, stroke: css("--grid"), "stroke-width": 1 }, svg);
+    const t = el("text", { x: gx, y: H - 6, "text-anchor": "middle", class: "muted" }, svg);
+    t.textContent = (o.tick || (v => v))(v);
+  }
+  items.forEach((d, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    const lt = el("text", { x: labelW - 8, y: cy + 4, "text-anchor": "end" }, svg);
+    lt.textContent = fit(d.label, labelW - 14);
+    const color = d.color || css("--series-1");
+    let x0 = x(0), x1 = x(d.high ?? d.value);
+    if (d.low != null && d.high != null && d.high > d.low) {
+      el("rect", { x: x0, y: cy - barH / 2, width: Math.max(0, x(d.low) - x0), height: barH, rx: 4, fill: color }, svg);
+      el("rect", { x: x(d.low) + 2, y: cy - barH / 2, width: Math.max(2, x(d.high) - x(d.low) - 2), height: barH, rx: 4, fill: color, opacity: 0.4 }, svg);
+    } else {
+      el("rect", { x: x0, y: cy - barH / 2, width: Math.max(2, x1 - x0), height: barH, rx: 4, fill: color }, svg);
+    }
+    const vt = el("text", { x: x1 + 6, y: cy + 4 }, svg);
+    vt.textContent = d.text ?? (o.fmt || (v => v))(d.value);
+    const hit = el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent" }, svg);
+    bindTip(hit, d.tip || `<b>${esc(d.label)}</b>${esc(vt.textContent)}`);
+  });
+  el("line", { x1: x(0), x2: x(0), y1: top, y2: H - axisH, stroke: css("--axis"), "stroke-width": 1 }, svg);
+  if (o.ref) {
+    const rx = x(o.ref.value);
+    el("line", { x1: rx, x2: rx, y1: top - 4, y2: H - axisH, stroke: css("--text-primary"), "stroke-width": 2, "stroke-dasharray": "4 3" }, svg);
+    const rt = el("text", { x: rx, y: 12, "text-anchor": rx > W - 120 ? "end" : (rx < labelW + 60 ? "start" : "middle") }, svg);
+    rt.textContent = o.ref.label;
+  }
+  host.innerHTML = ""; host.appendChild(svg);
+}
+
+/* Grouped horizontal bars: rows × series (≤3 series, fixed slot order). */
+function grouped(host, rows, series, o = {}) {
+  const W = host.clientWidth || 560, labelW = Math.min(measure(rows.map(r => r.label)) + 14, W * 0.4), barH = 10, gap = 2, groupGap = 14, padR = 64, axisH = 22;
+  const gH = series.length * (barH + gap) - gap;
+  const H = 6 + rows.length * (gH + groupGap) + axisH;
+  const max = niceMax(Math.max(...rows.flatMap(r => series.map(s => r[s.key]))) * 1.02);
+  const x = v => labelW + (v / max) * (W - labelW - padR);
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "grouped bar chart" });
+  const nT = (W - labelW - padR) < 220 ? 2 : 4;
+  for (let i = 0; i <= nT; i++) {
+    const v = (max / nT) * i, gx = x(v);
+    el("line", { x1: gx, x2: gx, y1: 6, y2: H - axisH, stroke: css("--grid") }, svg);
+    const t = el("text", { x: gx, y: H - 6, "text-anchor": "middle", class: "muted" }, svg); t.textContent = (o.tick || (v => v))(v);
+  }
+  rows.forEach((r, i) => {
+    const y0 = 6 + i * (gH + groupGap);
+    const lt = el("text", { x: labelW - 8, y: y0 + gH / 2 + 4, "text-anchor": "end" }, svg); lt.textContent = r.label;
+    series.forEach((s, j) => {
+      const y = y0 + j * (barH + gap), v = r[s.key];
+      el("rect", { x: x(0), y, width: Math.max(2, x(v) - x(0)), height: barH, rx: 3, fill: css(s.color) }, svg);
+      const vt = el("text", { x: x(v) + 5, y: y + barH - 1, class: "muted" }, svg); vt.textContent = (o.fmt || (v => v))(v);
+      const hit = el("rect", { x: 0, y: y - gap / 2, width: W, height: barH + gap, fill: "transparent" }, svg);
+      bindTip(hit, `<b>${esc(r.label)} — ${esc(s.name)}</b>${esc((o.fmt || (v => v))(v))}${r.note ? "<br>" + esc(r.note) : ""}`);
+    });
+  });
+  el("line", { x1: x(0), x2: x(0), y1: 6, y2: H - axisH, stroke: css("--axis") }, svg);
+  host.innerHTML = ""; host.appendChild(svg);
+}
+
+/* Diverging bars around zero (blue positive, red negative, gray midline). */
+function diverging(host, items, o = {}) {
+  const W = host.clientWidth || 560, labelW = Math.min(measure(items.map(d => d.label)) + 14, W * 0.5), rowH = 28, barH = 14, axisH = 22, pad = 54;
+  const H = 6 + items.length * rowH + axisH;
+  const m = niceMax(Math.max(...items.map(d => Math.abs(d.value))));
+  const span = W - labelW - 2 * pad, x0 = labelW + pad + span * (o.zeroFrac ?? 0.2);
+  const k = (W - pad - x0) / m;
+  const x = v => x0 + v * k;
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "diverging bar chart" });
+  items.forEach((d, i) => {
+    const cy = 6 + i * rowH + rowH / 2;
+    const lt = el("text", { x: labelW - 8, y: cy + 4, "text-anchor": "end" }, svg); lt.textContent = fit(d.label, labelW - 14);
+    const pos = d.value >= 0, w = Math.abs(x(d.value) - x0);
+    const fill = d.value === 0 ? css("--axis") : css(pos ? "--series-1" : "--neg");
+    el("rect", { x: pos ? x0 : x0 - w, y: cy - barH / 2, width: Math.max(2, w), height: barH, rx: 4, fill }, svg);
+    const vt = el("text", { x: pos ? x0 + w + 6 : x0 - w - 6, y: cy + 4, "text-anchor": pos ? "start" : "end" }, svg);
+    vt.textContent = d.text;
+    const hit = el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent" }, svg);
+    bindTip(hit, `<b>${esc(d.label)}</b>${esc(d.text)}${d.note ? "<br>" + esc(d.note) : ""}`);
+  });
+  el("line", { x1: x0, x2: x0, y1: 2, y2: H - axisH, stroke: css("--text-secondary"), "stroke-width": 1.5 }, svg);
+  const zt = el("text", { x: x0, y: H - 6, "text-anchor": "middle", class: "muted" }, svg); zt.textContent = o.zeroLabel || "0";
+  host.innerHTML = ""; host.appendChild(svg);
+}
+
+/* Single stacked bar (segments in fixed slot order) with legend above. */
+function stacked(host, segs, o = {}) {
+  const W = host.clientWidth || 560, H = 40, total = segs.reduce((a, s) => a + s.value, 0) || 1;
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "stacked bar" });
+  let cx = 0;
+  segs.forEach((s, i) => {
+    const w = (s.value / total) * W;
+    if (w <= 0) return;
+    el("rect", { x: cx + (i ? 1 : 0), y: 6, width: Math.max(1, w - (i ? 2 : 0)), height: 22, rx: 4, fill: css(s.color) }, svg);
+    if (w > 34) { const t = el("text", { x: cx + w / 2, y: 21, "text-anchor": "middle", style: "fill:#fff;font-weight:600" }, svg); t.textContent = s.value; }
+    const hit = el("rect", { x: cx, y: 0, width: w, height: H, fill: "transparent" }, svg);
+    bindTip(hit, `<b>${esc(s.label)}</b>${s.value} of ${total} (${Math.round(100 * s.value / total)}%)`);
+    cx += w;
+  });
+  host.innerHTML = `<div class="legend">${segs.map(s => `<span><i style="background:var(${s.color})"></i>${esc(s.label)}: ${s.value}</span>`).join("")}</div>`;
+  host.appendChild(svg);
+}
+
+/* ---------- tabs ---------- */
+const TABS = [
+  ["overview", "Overview"],
+  ["compute", "Compute & costs"],
+  ["api", "AI API costs"],
+  ["evidence", "Evidence"],
+  ["programs", "Academic programs"],
+  ["partners", "Partners"],
+  ["decisions", "Decisions & assumptions"],
+];
+const renderers = {};
+const rendered = new Set();
+function show(id) {
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === id));
+  document.querySelectorAll("section.tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + id));
+  if (!rendered.has(id)) { renderers[id](); rendered.add(id); }
+  history.replaceState(null, "", "#" + id);
+}
+function rerenderAll() { rendered.clear(); const cur = document.querySelector("section.tab.active"); if (cur) { const id = cur.id.slice(4); renderers[id](); rendered.add(id); } }
+
+/* ---------- Overview ---------- */
+renderers.overview = () => {
+  const s = $("#tab-overview");
+  const openA = D.assumptions.filter(a => a.state === "Open").length;
+  const highApps = D.applications.length;
+  const highPartners = D.partners.filter(p => /^high/i.test(p.Priority)).length;
+  const phaseState = p => /complete/i.test(p.Status) ? "done" : (/next|progress/i.test(p.Status) ? "next" : "");
+  s.innerHTML = `
+    <h2>Where the plan stands</h2>
+    <p class="lede">Generated from the Markdown files in this repository. The documents are the source of truth; this page only reads them.</p>
+    <div class="tiles">
+      <div class="tile"><div class="v">${D.phases.filter(p => phaseState(p) === "done").length} / ${D.phases.length}</div><div class="k">Phases complete</div></div>
+      <div class="tile"><div class="v">${D.decisions.length}</div><div class="k">Decisions recorded</div></div>
+      <div class="tile"><div class="v">${openA}</div><div class="k">Open assumptions (of ${D.assumptions.length})</div></div>
+      <div class="tile"><div class="v">${D.register.length}</div><div class="k">Registered sources</div></div>
+      <div class="tile"><div class="v">${highApps}</div><div class="k">Priority program applications</div></div>
+      <div class="tile"><div class="v">${highPartners}</div><div class="k">High-priority partners</div></div>
+    </div>
+    <div class="card wide" style="margin-bottom:16px">
+      <h3>Phases</h3><p class="sub">Six phases, each closed by an approval checkpoint.</p>
+      <div class="phases">${D.phases.map(p => `<div class="phase ${phaseState(p)}"><b>${esc(p.Phase)}. ${esc(p.Focus)}</b>${esc(p.Status)}</div>`).join("")}</div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Module progress</h3><p class="sub">Count of the 12 project folders at each stage, from each folder's README.</p><div id="modChart"></div>
+        ${tableView([{h:"Folder", f:r=>r.module},{h:"Status", f:r=>r.status}], D.modules)}</div>
+      <div class="card"><h3>Strategic objectives</h3><p class="sub">From MASTER_PLAN.md §7.</p>
+        ${tableHTML([{h:"ID", f:r=>r.ID},{h:"Objective", f:r=>r.Objective},{h:"Modules", f:r=>r["Home modules"]}], D.objectives)}</div>
+    </div>
+    <div class="card wide"><h3>Folder status</h3>
+      ${tableHTML([{h:"Folder", f:r=>r.module},{h:"Stage", html:true, f:r=>`<span class="pill">${esc(r.stage)}</span>`},{h:"Status line", f:r=>r.status}], D.modules)}</div>`;
+  const stages = ["Research done", "Evidence gathered", "In progress", "Not started"];
+  hbar($("#modChart"), stages.map(st => ({ label: st, value: D.modules.filter(m => m.stage === st).length })),
+    { fmt: v => v + (v === 1 ? " folder" : " folders"), tick: v => Math.round(v) === v ? v : "", labelW: 140, aria: "Folders by stage" });
+};
+
+/* ---------- Compute ---------- */
+renderers.compute = () => {
+  const s = $("#tab-compute");
+  s.innerHTML = `
+    <h2>Compute: options and costs</h2>
+    <p class="lede">From <code>06-infrastructure/compute-recommendation.md</code> (approved as D-009: hybrid model with the Build A entry workstation). Prices checked 2026-12; NPR at ${NPR} per USD.</p>
+    <div class="grid">
+      <div class="card"><h3>Hardware build cost, landed in Nepal (USD)</h3><p class="sub">Solid bar = low estimate; lighter extension = high estimate.</p><div id="cBuilds"></div>
+        <p class="caveat">Landed = US price × 1.19 (5% duty + 13% VAT); duty rate UNVERIFIED against the 2083/84 tariff.</p>
+        ${tableView([{h:"Build", f:r=>r.label},{h:"US (USD)", num:true, f:r=>fmtUSD(r.us[0])+"–"+fmtUSD(r.us[1])},{h:"Landed (USD)", num:true, f:r=>fmtUSD(r.landed[0])+"–"+fmtUSD(r.landed[1])},{h:"Landed (NPR)", num:true, f:r=>fmtNPR(r.landed[0])+" – "+fmtNPR(r.landed[1])}], D.builds)}</div>
+      <div class="card"><h3>Recurring cost per year (USD)</h3><p class="sub">Approved hybrid model, excluding interns and staff.</p><div id="cRecurring"></div>
+        <p class="caveat" id="cRecTotal"></p>
+        ${tableView([{h:"Item", f:r=>r.label},{h:"Low", num:true, f:r=>fmtUSD(r.low)},{h:"High", num:true, f:r=>fmtUSD(r.high)}], D.recurring)}</div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Hours a GPU must be busy per year before buying beats renting</h3><p class="sub">Each bar is a buy-vs-rent scenario; the dashed line is projected demand.</p><div id="cBreak"></div>
+        <p class="caveat">Assumes 3-year life, 10% yearly upkeep. Projected demand is an estimate (about 30 deep learning + 10 fine-tuning projects).</p>
+        ${tableView([{h:"Scenario", f:r=>r.label},{h:"GPU-hours / year", num:true, f:r=>r.value.toLocaleString("en-US")}], D.breakeven)}</div>
+      <div class="card"><h3>GPU memory needed per workload (GB)</h3><p class="sub">Solid = minimum; lighter extension = comfortable. Dashed line = Build A (16 GB).</p><div id="cVram"></div>
+        <p class="caveat" id="cVramNote"></p>
+        ${tableView([{h:"Workload", f:r=>r.label},{h:"Minimum GB", num:true, f:r=>r.min},{h:"Comfortable GB", num:true, f:r=>r.comfortable}], D.vram)}</div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Rental price per GPU-hour: L4 class (USD)</h3><p class="sub">Entry GPU suitable for course deep learning.</p><div id="cL4"></div></div>
+      <div class="card"><h3>Rental price per GPU-hour: A100 80 GB (USD)</h3><p class="sub">Used for fine-tuning larger models.</p><div id="cA100"></div></div>
+    </div>`;
+  const bdemand = D.breakeven.find(b => /projected/i.test(b.label));
+  hbar($("#cBuilds"), D.builds.map(b => ({ label: b.label, low: b.landed[0], high: b.landed[1], value: b.landed[1],
+      text: fmtUSD(b.landed[0]) + "–" + fmtUSD(b.landed[1]),
+      tip: `<b>${esc(b.label)}</b>Landed: ${fmtUSD(b.landed[0])}–${fmtUSD(b.landed[1])}<br>${fmtNPR(b.landed[0])} – ${fmtNPR(b.landed[1])}<br>US price: ${fmtUSD(b.us[0])}–${fmtUSD(b.us[1])}` })),
+    { tick: v => "$" + (v / 1000) + "k", labelW: 190, aria: "Build cost landed in Nepal" });
+  hbar($("#cRecurring"), D.recurring.map(r => ({ label: r.label, low: r.low, high: r.high, value: r.high,
+      text: r.low === r.high ? fmtUSD(r.low) : fmtUSD(r.low) + "–" + fmtUSD(r.high) })),
+    { tick: v => "$" + Math.round(v), labelW: 200, aria: "Recurring cost per year" });
+  const lo = D.recurring.reduce((a, r) => a + r.low, 0), hi = D.recurring.reduce((a, r) => a + r.high, 0);
+  $("#cRecTotal").textContent = `Total: ${fmtUSD(lo)}–${fmtUSD(hi)} per year (${fmtNPR(lo)} – ${fmtNPR(hi)}).`;
+  hbar($("#cBreak"), D.breakeven.filter(b => b !== bdemand).map(b => ({ label: b.label, value: b.value })),
+    { fmt: v => v.toLocaleString("en-US") + " h", tick: v => v.toLocaleString("en-US"), labelW: 230,
+      ref: bdemand ? { value: bdemand.value, label: "Projected demand " + bdemand.value.toLocaleString("en-US") + " h" } : null, aria: "Break-even GPU hours" });
+  const buildA = D.gpuCapacity[0];
+  hbar($("#cVram"), D.vram.map(v => ({ label: v.label, low: v.min, high: v.comfortable, value: v.comfortable, text: v.min + "–" + v.comfortable + " GB" })),
+    { tick: v => v + " GB", labelW: 190, ref: buildA ? { value: buildA.value, label: "Build A " + buildA.value + " GB" } : null, aria: "VRAM by workload" });
+  $("#cVramNote").textContent = "GPU capacity: " + D.gpuCapacity.map(g => `${g.label} ${g.value} GB`).join(" · ") + ".";
+  for (const [id, cls] of [["#cL4", "L4"], ["#cA100", "A100 80 GB"]]) {
+    const rows = D.gpuPrices.filter(g => g.gpu === cls).sort((a, b) => a.value - b.value);
+    hbar($(id), rows.map(r => ({ label: r.provider, value: r.value, color: /aws|gcp|azure/i.test(r.provider) ? css("--series-2") : css("--series-1") })),
+      { fmt: v => "$" + v.toFixed(2), tick: v => "$" + v.toFixed(2), labelW: 150, aria: cls + " rental prices" });
+    $(id).insertAdjacentHTML("afterbegin", `<div class="legend"><span><i style="background:var(--series-1)"></i>Specialist clouds</span><span><i style="background:var(--series-2)"></i>Big clouds (AWS, GCP, Azure)</span></div>`);
+  }
+};
+
+/* ---------- API ---------- */
+renderers.api = () => {
+  const s = $("#tab-api");
+  const series = [{ key: "light", name: "Light (5M tokens)", color: "--series-1" }, { key: "typical", name: "Typical (12M tokens)", color: "--series-2" }, { key: "heavy", name: "Heavy (20M tokens)", color: "--series-3" }];
+  s.innerHTML = `
+    <h2>LLM API cost per student project</h2>
+    <p class="lede">From <code>07-ai-resources/llm-api-options.md</code>. Assumes 80% input / 20% output tokens and no caching, so real costs should be lower. The shared pool caps each project at $5 by default.</p>
+    <div class="grid">
+      <div class="card wide"><h3>Cost per project by model tier and project size (USD)</h3><p class="sub">About 100 API projects per year.</p>
+        <div class="legend">${series.map(x => `<span><i style="background:var(${x.color})"></i>${x.name}</span>`).join("")}</div>
+        <div id="aCost"></div>
+        ${tableView([{h:"Tier", f:r=>r.tier},{h:"Model", f:r=>r.model},{h:"5M", num:true, f:r=>fmtUSD(r.light)},{h:"12M", num:true, f:r=>fmtUSD(r.typical)},{h:"20M", num:true, f:r=>fmtUSD(r.heavy)},{h:"100 typical projects", num:true, f:r=>fmtUSD(r.typical*100)}], D.apiCost)}</div>
+    </div>`;
+  grouped($("#aCost"), D.apiCost.map(r => ({ label: r.tier, light: r.light, typical: r.typical, heavy: r.heavy, note: r.model })), series,
+    { fmt: v => fmtUSD(v), tick: v => "$" + Math.round(v), labelW: 90, aria: "API cost per project" });
+};
+
+/* ---------- Evidence ---------- */
+renderers.evidence = () => {
+  const s = $("#tab-evidence");
+  const L = D.litFigures;
+  const bast = L.filter(f => /bastani/i.test(f.study));
+  const liang = L.filter(f => /liang/i.test(f.study));
+  const perk = L.filter(f => /perkins/i.test(f.study));
+  const byType = {};
+  D.register.forEach(r => { byType[r.Type] = (byType[r.Type] || 0) + 1; });
+  s.innerHTML = `
+    <h2>Evidence base</h2>
+    <p class="lede">From <code>01-evidence/</code>. The literature synthesis covers AI and learning, AI detection, assessment redesign, AI literacy and South Asian evidence.</p>
+    <div class="grid">
+      <div class="card wide"><h3>Effect of AI access on maths scores, compared with no AI (Bastani 2025, about 1,000 students)</h3>
+        <p class="sub">Percentage change versus a control group. Blue = higher than control; red = lower.</p><div id="eBast"></div>
+        <p class="caveat">Hint-giving tutor on the later exam was reported as about the same as control (plotted at 0).</p></div>
+      <div class="card"><h3>AI-detector false positives on human writing (Liang 2023)</h3><p class="sub">Share of genuine human essays flagged as AI.</p><div id="eLiang"></div></div>
+      <div class="card"><h3>AI-detector accuracy on AI text (Perkins 2024)</h3><p class="sub">Share of AI-written text correctly identified.</p><div id="ePerk"></div></div>
+      <div class="card"><h3>Literature references by how they were read</h3><p class="sub">From the reference list of the synthesis.</p><div id="eVer"></div></div>
+      <div class="card"><h3>Research register by source type</h3><p class="sub">${D.register.length} registered sources.</p><div id="eType"></div></div>
+    </div>
+    <div class="card wide"><h3>International practices and lessons for King's</h3>
+      ${tableHTML([{h:"Institution", f:r=>r.Institution},{h:"Practice", f:r=>r.Practice},{h:"Lesson for King's", f:r=>r["Lesson for King's"]}], D.practices)}</div>`;
+  diverging($("#eBast"), bast.map(f => ({ label: `${f.measure.replace(" vs control", "")}: ${f.group}`, value: f.value, text: (f.value > 0 ? "+" : f.value < 0 ? "−" : "") + Math.abs(f.value) + "%" })),
+    { labelW: 360, zeroLabel: "No change", zeroFrac: 0.15, aria: "Bastani effects" });
+  hbar($("#eLiang"), liang.map(f => ({ label: f.group, value: f.value })), { fmt: v => v + "%", tick: v => v + "%", max: 100, labelW: 200 });
+  hbar($("#ePerk"), perk.map(f => ({ label: f.group, value: f.value })), { fmt: v => v + "%", tick: v => v + "%", max: 100, labelW: 200 });
+  const V = D.litVerification;
+  stacked($("#eVer"), [
+    { label: "Full text", value: V["Full text"], color: "--series-1" },
+    { label: "Abstract only", value: V["Abstract only"], color: "--series-2" },
+    { label: "Landing page", value: V["Landing page"], color: "--series-3" },
+  ], { aria: "References by verification" });
+  hbar($("#eType"), Object.entries(byType).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v })),
+    { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 150 });
+};
+
+/* ---------- Programs ---------- */
+renderers.programs = () => {
+  const s = $("#tab-programs");
+  const prio = p => { const m = /^(high|medium|low)/i.exec(p.Priority || ""); return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() : "Other"; };
+  const elig = p => { const v = (p["Nepal eligible?"] || "").toLowerCase(); return v.startsWith("yes") ? "Yes" : v.startsWith("no") ? "No" : v.startsWith("partly") ? "Partly" : v.startsWith("likely") ? "Likely" : "Unverified / other"; };
+  const aud = p => { const a = (p.Audience || "").toLowerCase(); const out = [];
+    if (/bba|mba|business/.test(a)) out.push("Business"); if (/tech|engineering|msai/.test(a)) out.push("Technology");
+    if (/faculty|educator|teacher/.test(a)) out.push("Faculty"); if (/^all|all students|institution|individual/.test(a)) out.push("All / institution"); return out; };
+  const prios = ["High", "Medium", "Low"];
+  s.innerHTML = `
+    <h2>Free and academic programs</h2>
+    <p class="lede">From <code>07-ai-resources/academic-programs.md</code> (${D.programs.length} programs reviewed) and the application pipeline.</p>
+    <div class="grid">
+      <div class="card"><h3>Programs by priority for King's</h3><div id="pPrio"></div></div>
+      <div class="card"><h3>Programs by Nepal eligibility</h3><div id="pElig"></div></div>
+      <div class="card"><h3>High-priority programs by audience</h3><p class="sub">A program can serve more than one audience.</p><div id="pAud"></div></div>
+      <div class="card"><h3>Prerequisites before applying</h3>
+        ${tableHTML([{h:"#", f:r=>r["#"]},{h:"Prerequisite", f:r=>r.Prerequisite},{h:"Status", html:true, f:r=>`<span class="pill">${esc(r.Status)}</span>`}], D.prerequisites)}</div>
+    </div>
+    <div class="card wide" style="margin-bottom:16px"><h3>Application pipeline</h3>
+      ${tableHTML([{h:"#", f:r=>r.Priority},{h:"Program", f:r=>r.Program},{h:"Audience", f:r=>r.Audience},{h:"Cost", f:r=>r.Cost},{h:"Status", html:true, f:r=>`<span class="pill">${esc(r.Status)}</span>`}], D.applications)}</div>
+    <div class="card wide" style="margin-bottom:16px"><h3>All reviewed programs</h3>
+      <div class="filters"><label>Priority <select id="pf"><option value="">All</option>${prios.map(p => `<option>${p}</option>`).join("")}</select></label>
+      <label>Search <input id="pq" type="search" placeholder="e.g. NVIDIA"></label></div>
+      <div id="pTable"></div></div>
+    <div class="card wide"><h3>Ruled out or blocked</h3>${tableHTML([{h:"Program", f:r=>r.Program},{h:"Reason", f:r=>r.Reason}], D.ruledOut)}</div>`;
+  hbar($("#pPrio"), prios.map(p => ({ label: p, value: D.programs.filter(x => prio(x) === p).length })), { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 90 });
+  const eligCats = ["Yes", "Likely", "Partly", "Unverified / other", "No"];
+  hbar($("#pElig"), eligCats.map(c => ({ label: c, value: D.programs.filter(x => elig(x) === c).length })), { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 130 });
+  const high = D.programs.filter(x => prio(x) === "High");
+  const auds = ["Technology", "Business", "Faculty", "All / institution"];
+  hbar($("#pAud"), auds.map(a => ({ label: a, value: high.filter(x => aud(x).includes(a)).length })), { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 130 });
+  const draw = () => {
+    const f = $("#pf").value, q = $("#pq").value.toLowerCase();
+    const rows = D.programs.filter(p => (!f || prio(p) === f) && (!q || JSON.stringify(p).toLowerCase().includes(q)));
+    $("#pTable").innerHTML = tableHTML([{h:"Program", f:r=>r.Program},{h:"Audience", f:r=>r.Audience},{h:"Nepal eligible?", f:r=>r["Nepal eligible?"]},{h:"Cost", f:r=>r.Cost},{h:"Priority", f:r=>r.Priority}], rows);
+  };
+  $("#pf").onchange = draw; $("#pq").oninput = draw; draw();
+};
+
+/* ---------- Partners ---------- */
+renderers.partners = () => {
+  const s = $("#tab-partners");
+  const order = ["High", "Medium-High", "Medium", "Low-Medium", "Medium-Low", "Low"];
+  const byLen = [...order].sort((a, b) => b.length - a.length);
+  const norm = p => byLen.find(o => (p.Priority || "").toLowerCase().startsWith(o.toLowerCase()) && (p.Priority.length === o.length || !/[a-z]/i.test(p.Priority[o.length] || ""))) || p.Priority;
+  const cats = {};
+  D.partners.forEach(p => { cats[p.Category] = (cats[p.Category] || 0) + 1; });
+  s.innerHTML = `
+    <h2>Partner candidates</h2>
+    <p class="lede">From <code>08-partnerships/partner-candidates.md</code> (${D.partners.length} organizations). Contact routes are organization-level only. Outreach has not started.</p>
+    <div class="grid">
+      <div class="card"><h3>Partners by priority</h3><div id="ptPrio"></div></div>
+      <div class="card"><h3>Partners by confidence in the research</h3><div id="ptConf"></div></div>
+    </div>
+    <div class="card wide"><h3>All partner candidates</h3>
+      <div class="filters"><label>Priority <select id="ptf"><option value="">All</option>${order.map(o => `<option>${o}</option>`).join("")}</select></label>
+      <label>Search <input id="ptq" type="search" placeholder="e.g. GPU"></label></div>
+      <div id="ptTable"></div></div>`;
+  hbar($("#ptPrio"), order.map(o => ({ label: o, value: D.partners.filter(p => norm(p) === o).length })).filter(d => d.value > 0),
+    { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 110 });
+  const conf = {};
+  D.partners.forEach(p => { const c = norm({ Priority: p.Confidence }); conf[c] = (conf[c] || 0) + 1; });
+  hbar($("#ptConf"), order.filter(o => conf[o]).map(o => ({ label: o, value: conf[o] })), { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 110 });
+  const draw = () => {
+    const f = $("#ptf").value, q = $("#ptq").value.toLowerCase();
+    const rows = D.partners.filter(p => (!f || norm(p) === f) && (!q || JSON.stringify(p).toLowerCase().includes(q)));
+    $("#ptTable").innerHTML = tableHTML([{h:"Partner", f:r=>r.Partner},{h:"Category", f:r=>r.Category},{h:"Could offer", f:r=>r["What they could offer"]},{h:"King's offers", f:r=>r["What King's offers"]},{h:"Priority", f:r=>r.Priority},{h:"Confidence", f:r=>r.Confidence}], rows);
+  };
+  $("#ptf").onchange = draw; $("#ptq").oninput = draw; draw();
+};
+
+/* ---------- Decisions & assumptions ---------- */
+renderers.decisions = () => {
+  const s = $("#tab-decisions");
+  const open = D.assumptions.filter(a => a.state === "Open").length, res = D.assumptions.length - open;
+  s.innerHTML = `
+    <h2>Decisions and assumptions</h2>
+    <p class="lede">From <code>DECISIONS.md</code> and <code>00-project/assumptions-register.md</code>.</p>
+    <div class="grid">
+      <div class="card"><h3>Assumptions: open vs resolved</h3><div id="dA"></div></div>
+      <div class="card"><h3>Stakeholders</h3>${tableHTML([{h:"Stakeholder", f:r=>r.Stakeholder},{h:"Influence", f:r=>r.Influence}], D.stakeholders)}</div>
+    </div>
+    <div class="card wide" style="margin-bottom:16px"><h3>Decision log</h3>
+      ${tableHTML([{h:"ID", f:r=>r.ID},{h:"Date", f:r=>r.Date},{h:"Decision", f:r=>r.Decision},{h:"Source", f:r=>r.Source}], D.decisions)}</div>
+    <div class="card wide"><h3>Assumptions register</h3>
+      ${tableHTML([{h:"ID", f:r=>r.ID},{h:"Assumption", f:r=>r.Assumption},{h:"How to verify", f:r=>r["How to verify"]},{h:"Status", html:true, f:r=>`<span class="pill"><span class="dot" style="background:var(${r.state === "Open" ? "--warning" : "--good"})"></span>${esc(r.state)}</span>`}], D.assumptions)}</div>`;
+  stacked($("#dA"), [{ label: "Resolved", value: res, color: "--series-1" }, { label: "Open", value: open, color: "--series-2" }], { aria: "Assumptions" });
+};
+
+/* ---------- boot ---------- */
+$("#meta").textContent = `Generated ${D.generated} · plan last updated ${D.updated || "—"}`;
+const nav = $("#tabs"), main = $("#main");
+TABS.forEach(([id, name]) => {
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.id = id; b.textContent = name;
+  b.onclick = () => show(id); nav.appendChild(b);
+  const sec = document.createElement("section"); sec.className = "tab"; sec.id = "tab-" + id; main.appendChild(sec);
+});
+main.insertAdjacentHTML("beforeend", `<p class="footnote">Read-only view. To change anything, update the Markdown source and run <code>python3 tools/build_dashboard.py</code>.</p>`);
+const themes = ["auto", "light", "dark"];
+let ti = 0;
+$("#themeBtn").onclick = () => {
+  ti = (ti + 1) % 3; const t = themes[ti];
+  if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
+  $("#themeBtn").textContent = "Theme: " + t; rerenderAll();
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rerenderAll);
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(rerenderAll, 150); });
+show((location.hash || "#overview").slice(1).replace(/[^a-z]/g, "") in renderers ? location.hash.slice(1) : "overview");
+</script>
+</body>
+</html>
