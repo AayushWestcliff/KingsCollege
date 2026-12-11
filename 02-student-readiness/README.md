@@ -13,4 +13,6 @@
 - How should the pathways differ for BBA/MBA students compared with BIT/BSCS/MSAI students?
 - How do we measure literacy (baseline survey, practical tasks)?
 
-**Status:** Not started.
+**Evidence:** [../01-evidence/literature/ai-learning-and-assessment.md](../01-evidence/literature/ai-learning-and-assessment.md)
+
+**Status:** Evidence gathered (2026-12-11). Design not started.

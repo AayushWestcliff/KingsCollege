@@ -10,4 +10,10 @@
 - What can King's contribute in return?
 - Who is responsible for each partnership?
 
-**Status:** Not started.
+**Files**
+
+| File | Purpose |
+|---|---|
+| [partner-candidates.md](partner-candidates.md) | Research note: about 30 candidate partners, offers, contact routes, priority |
+
+**Status:** Candidate research complete (2026-12-10). Outreach not started.

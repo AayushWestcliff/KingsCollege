@@ -12,4 +12,6 @@
 - Which assessment types in each program carry the highest risk?
 - How do we scale viva or defense to 1,500 students without overloading faculty?
 
-**Status:** Not started.
+**Evidence:** [../01-evidence/literature/ai-learning-and-assessment.md](../01-evidence/literature/ai-learning-and-assessment.md)
+
+**Status:** Evidence gathered (2026-12-11). Design not started.

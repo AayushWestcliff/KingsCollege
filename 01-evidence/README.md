@@ -5,7 +5,7 @@ The research foundation: literature, international frameworks and university ben
 | File / folder | Purpose |
 |---|---|
 | [research-register.md](research-register.md) | Every source, with an ID, used by all modules |
-| `literature/` (created when needed) | One synthesis note per theme |
+| [literature/ai-learning-and-assessment.md](literature/ai-learning-and-assessment.md) | Synthesis: AI and learning, AI detection, assessment redesign, AI literacy, South Asia evidence, international practices (50 references) |
 | `benchmarks/` (created when needed) | Notes on institutions with AI centers or AI-in-education policies |
 
 **Key questions**

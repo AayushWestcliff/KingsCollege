@@ -13,3 +13,5 @@ Items treated as working assumptions until verified. Remove an item, or mark it 
 | A-007 | King's Google Workspace is an Education edition, so Gemini for Education and NotebookLM are free for staff and students | Free or low-cost AI access for the whole institution | Check the Workspace admin console | Open |
 | A-008 | King's website and any on-campus servers are managed by King's | Determines where King's can host its own AI applications | Asked the user | **Resolved: true** (discovery Round 05) |
 | A-009 | King's is eligible for programs that exclude for-profit institutions | Several academic programs exclude for-profit institutions | Confirm King's legal status with administration | Open |
+| A-010 | King's 2023 AI-education MoU with NAAMII (reported by Kathmandu Post, 3 Aug 2023) is still active or can be revived | Fastest route to research collaboration and thesis co-supervision | Check college records; ask administration | Open |
+| A-011 | DataHub / YetiCloud.AI (Nepal GPU cloud, NPR billing) offers prices competitive with RunPod | NPR billing avoids international card limits and could change the cloud choice in D-009 | Request a quote | Open |

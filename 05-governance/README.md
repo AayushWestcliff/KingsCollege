@@ -10,4 +10,6 @@
 - Which uses are allowed, which are allowed with conditions, and which are not allowed?
 - How are suspected violations handled fairly?
 
-**Status:** Not started.
+**Evidence:** [../01-evidence/literature/ai-learning-and-assessment.md](../01-evidence/literature/ai-learning-and-assessment.md)
+
+**Status:** Evidence gathered (2026-12-11). Design not started.
