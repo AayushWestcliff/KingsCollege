@@ -8,6 +8,6 @@ Outputs for stakeholders: the leadership proposal, presentations, the consolidat
 
 | File | Purpose |
 |---|---|
-| [dashboard.html](dashboard.html) | Generated, read-only planning dashboard with charts. Never edit by hand; run `python3 tools/build_dashboard.py` |
+| [../docs/index.html](../docs/index.html) | Generated, read-only planning dashboard with charts, served by GitHub Pages. Never edit by hand; run `python3 tools/build_dashboard.py` |
 
 **Status:** Dashboard in place (2026-12-11). Proposal and presentations produced in Phase 6.
