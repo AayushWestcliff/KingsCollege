@@ -19,5 +19,7 @@ One row per source. Modules cite sources as `[VERIFIED: R-xxx]`. Status values: 
 | R-013 | Liu, D. & Bridgeman, A. University of Sydney two-lane assessment approach. https://educational-innovation.sydney.edu.au/teaching@sydney/what-to-do-about-assessments-if-we-cant-out-design-or-out-run-ai/ | Institutional practice | 04, 05 | reviewed (full text) |
 | R-014 | Higher Education Commission Pakistan (2026). Framework on Generative AI. https://www.hec.gov.pk/english/policies/Documents/Framework-Gene-AI.pdf | Regional policy | 05 | reviewed (full text) |
 | R-015 | Corbin, T., Dawson, P. & Liu, D. (2025). Talk is cheap: why structural assessment changes are needed for a time of GenAI. *Assessment & Evaluation in Higher Education*. https://doi.org/10.1080/02602938.2025.2503964 | Article | 04 | reviewed |
+| R-016 | Westcliff University: Faculty Handbook 2026-27 (pp. 48-49), Catalog 2026-27 (pp. 63-64), AI Use Policy 9/25 as quoted in its Writing Center guide. Quotes and URLs in `05-governance/policy-research.md` | Affiliate policy | 04, 05 | reviewed |
+| R-017 | Research note: AI policy benchmarks, Nepal legal context (National AI Policy 2082, Privacy Act 2075, Copyright Act 2059, TU decisions), activity matrix and policy components (inline sources, checked 2026-12). `05-governance/policy-research.md` | Policy research | 05 | reviewed |
 
 Candidate benchmark institutions (to be screened for relevance to a Nepal-based college): MIT, Stanford, University of Oxford, University of Cambridge, Arizona State University, plus regional peers yet to be identified.

@@ -12,4 +12,10 @@
 
 **Evidence:** [../01-evidence/literature/ai-learning-and-assessment.md](../01-evidence/literature/ai-learning-and-assessment.md)
 
-**Status:** Evidence gathered (2026-12-11). Design not started.
+**Files**
+
+| File | Purpose |
+|---|---|
+| [policy-research.md](policy-research.md) | Research note: Westcliff requirements, Nepal law and policy, benchmark policies, activity matrix, policy components |
+
+**Status:** Evidence gathered (2026-12-11). Policy drafting not started.
