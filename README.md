@@ -23,7 +23,7 @@ Planning workspace for a proposed AI Center at King's College, Nepal. The Center
 | AI agents and workflow automation | [09-automation/](09-automation/) |
 | Phases, budget, KPIs | [10-roadmap/](10-roadmap/) |
 | Proposals and presentations | [11-deliverables/](11-deliverables/) |
-| Faculty training session deck (GitHub Pages home page) | [docs/index.html](docs/index.html), handout [docs/session-01-handout.pdf](docs/session-01-handout.pdf); plan in [03-faculty-readiness/session-01-workspace-studio.md](03-faculty-readiness/session-01-workspace-studio.md) |
+| Faculty training site (GitHub Pages home page, MkDocs) | pages in [docs/](docs/index.md), slides [docs/slides/index.html](docs/slides/index.html), handout [docs/session-01-handout.pdf](docs/session-01-handout.pdf); plan in [03-faculty-readiness/session-01-workspace-studio.md](03-faculty-readiness/session-01-workspace-studio.md) |
 | Administration proposal deck (GitHub Pages: `/planning/`) | [docs/planning/index.html](docs/planning/index.html), PDF handout [docs/planning/AI-resources-Kings-College.pdf](docs/planning/AI-resources-Kings-College.pdf) |
 | Visual dashboard (generated, read-only) | [docs/planning/dashboard/index.html](docs/planning/dashboard/index.html) (GitHub Pages: `/planning/dashboard/`). Rebuild with `python3 tools/build_dashboard.py` |
 | Baseline input documents | [references/](references/) |
@@ -44,3 +44,7 @@ The final plan consists of these components. Each has one home module and a defi
 | 8 | Faculty AI readiness | For each teaching step (design, content, group and case work, delivery, evaluation, analytics and reporting): tools, effective use, expected output; competency levels; training program | 03-faculty-readiness |
 | 9 | AI agents and workflow automation | Per department: routine tasks, agent workflow, tools, human approval point, institutional benefit | 09-automation |
 | 10 | Implementation roadmap | Phases, budget, staffing, KPIs, risks | 10-roadmap |
+
+## Commands
+
+Run `make help` for the list. `make install` once, then `make serve` to preview the training site, `make all` to rebuild the dashboard, PDFs and site. Pushing to `main` publishes the site through GitHub Actions.
